@@ -1,0 +1,19 @@
+# Sistema operativo
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Claude Code
+.claude/
+
+# Archivos obsoletos
+\[VIEJO\]*
+
+# Logs y temporales
+*.log
+*.tmp
