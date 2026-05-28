@@ -1,5 +1,5 @@
 """
-Streamlit UI para la simulación de operaciones (Go Modular).
+Streamlit UI para la simulación de operaciones.
 
 Lee `proyeccion_contratos.xlsx` como base y permite ajustar 4 parámetros
 desde la web sin tocar el Excel ni el código de simulación:
@@ -39,7 +39,7 @@ from simular_operaciones import correr_pareado
 
 EXCEL_PATH = Path(__file__).parent / "proyeccion_contratos.xlsx"
 
-st.set_page_config(page_title="Simulación Go Modular", layout="wide",
+st.set_page_config(page_title="Simulación de operaciones", layout="wide",
                    initial_sidebar_state="expanded")
 
 
@@ -119,7 +119,7 @@ if run_btn:
 # =============================================================
 # Cuerpo
 # =============================================================
-st.title("Simulación de operaciones — Go Modular")
+st.title("Simulación de operaciones")
 st.caption("Comparación de 1 vs 2 equipos propios + contratistas")
 
 if st.session_state.result is None:
@@ -184,7 +184,7 @@ with tab_resumen:
         keys = ["ingresos_total", "costo_total", "costo_sueldos_base",
                 "costo_sueldos_var", "costo_camiones_propios", "costo_contr", "npv"]
         labels = ["Ingresos (UF)", "Costo total", "  Sueldos base",
-                  "  Sueldos variable", "  Camiones (Go Modular)", "  Contratistas",
+                  "  Sueldos variable", "  Camiones (equipo propio)", "  Contratistas",
                   "VAN (descontado)"]
         df = pd.DataFrame({
             "A: media":            [rA[k].mean() for k in keys],
@@ -310,7 +310,7 @@ with tab_mensual:
                           marker_color="#1e40af"))
     fig.add_trace(go.Bar(name="Sueldos variable", x=month_labels, y=-var_m,
                           marker_color="#60a5fa"))
-    fig.add_trace(go.Bar(name="Camiones Go Modular", x=month_labels, y=-cam_m,
+    fig.add_trace(go.Bar(name="Camiones equipo propio", x=month_labels, y=-cam_m,
                           marker_color="#f59e0b"))
     fig.add_trace(go.Bar(name="Contratistas", x=month_labels, y=-contr_m,
                           marker_color="#ef4444"))

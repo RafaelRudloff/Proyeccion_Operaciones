@@ -1,13 +1,13 @@
-# Simulación de operaciones — Go Modular
+# Simulación de operaciones
 
-Modelo Monte Carlo para evaluar la estrategia operativa de Go Modular: montaje,
+Modelo Monte Carlo para evaluar la estrategia operativa de montaje,
 mantención y desmontaje de bodegas modulares bajo demanda incierta.
 
 ---
 
 ## 1. Contexto del negocio
 
-Go Modular vende contratos de uso de bodegas modulares. Cada contrato sigue un
+La empresa vende contratos de uso de bodegas modulares. Cada contrato sigue un
 ciclo de vida claro:
 
 1. **Aparición del contrato** — el cliente firma.
@@ -16,7 +16,7 @@ ciclo de vida claro:
 4. **Mantenciones periódicas** durante el uso (cada 6 meses).
 5. **Desmontaje** al final del contrato.
 
-Para ejecutar montaje, mantención y desmontaje, Go Modular tiene dos vías:
+Para ejecutar montaje, mantención y desmontaje, la empresa tiene dos vías:
 
 - **Equipo propio** (Montajistas + Supervisor) — sueldo fijo mensual, capacidad
   limitada a una tarea simultánea, costo 0 marginal por tarea (más camiones).
@@ -93,7 +93,7 @@ Cada montaje requiere `ceil(m² / max_m²_por_camión)` camiones (valor entero).
 El costo por camión se cobra:
 
 - Cuando **el contratista** hace el montaje: `n_camiones × cobro_camion[c,t]`.
-- Cuando **Go Modular** hace el montaje: también se paga `n_camiones × costo`
+- Cuando **el equipo propio** hace el montaje: también se paga `n_camiones × costo`
   (mismo valor, ya que es costo logístico de transporte real).
 
 Esto asegura que el costo de transporte no se subestime por hacer el montaje
@@ -234,7 +234,7 @@ simulación". Resultados se cachean por combinación de parámetros.
 ### Por escenario (A o B)
 
 - **Costo total anual** desglosado: sueldos base, sueldos variable, camiones
-  Go Modular, pagos a contratistas.
+  equipo propio, pagos a contratistas.
 - **% tareas in-house** y **% tareas contratista**.
 - **% tratos perdidos**: montajes que no pudieron ser asignados.
 - **Días ocupados / ociosos por equipo**.
@@ -289,7 +289,7 @@ Para un escenario base (warm-up 2a, observación 5a, crecimiento ~10%):
 - **Tratos perdidos**: en steady-state son ~20% en A y ~5–10% en B (depende
   de carga). Cuando hay crecimiento agresivo, A pierde 40%+ de los montajes
   en años tardíos.
-- **Sueldos** (base + variable) dominan el costo de Go Modular; pagos a
+- **Sueldos** (base + variable) dominan el costo del equipo propio; pagos a
   contratistas dominan los costos variables.
 
 ---
